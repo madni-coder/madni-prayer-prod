@@ -110,6 +110,10 @@ body {
     overflow-x: hidden;
     width: 100%;
     max-width: 100vw;
+    /* Native feel: no pinch / double-tap zoom, no font auto-scaling on rotate */
+    touch-action: pan-x pan-y;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
 }
 
 /* html+body both overflow-x:hidden makes body its own scroller, which breaks

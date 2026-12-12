@@ -28,13 +28,21 @@ export const metadata = {
     description: "Raahe Hidayat: Islamic community app for Bilaspur with masjid jama'at times, prayer times, Qibla, Quran Sharif, tasbih and durood counters, notices, events and local services.",
 };
 
+// App should feel native: no pinch/double-tap zoom, no iOS input-focus zoom.
+export const viewport = {
+    width: "device-width",
+    initialScale: 1,
+    maximumScale: 1,
+    userScalable: false,
+};
+
 export default function RootLayout({ children }) {
     // suppressHydrationWarning: extensions (e.g. LastPass) add attributes to <html> before React loads
     return (
         <html lang="en" data-theme="forest" suppressHydrationWarning>
             <head>
                 {/* Apply the light theme (all pages except admin/login, same rule as TopNav) before first paint (TopNav keeps it in sync after). */}
-                <script dangerouslySetInnerHTML={{ __html: `try{if(localStorage.getItem("rh_home_theme")==="light"&&!/^\\/(admin|login)(\\/|$)/.test(location.pathname))document.documentElement.dataset.theme="rh-light"}catch(e){}try{if(sessionStorage.getItem("rh_intro_seen")||!/^\\/(index(\\.html)?)?$/.test(location.pathname))document.documentElement.classList.add("rh-intro-seen")}catch(e){}try{if(/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)){document.documentElement.classList.add("is-ios");var m=document.createElement("meta");m.name="viewport";m.content="width=device-width, initial-scale=1, viewport-fit=cover";document.head.appendChild(m)}}catch(e){}` }} />
+                <script dangerouslySetInnerHTML={{ __html: `try{if(localStorage.getItem("rh_home_theme")==="light"&&!/^\\/(admin|login)(\\/|$)/.test(location.pathname))document.documentElement.dataset.theme="rh-light"}catch(e){}try{if(sessionStorage.getItem("rh_intro_seen")||!/^\\/(index(\\.html)?)?$/.test(location.pathname))document.documentElement.classList.add("rh-intro-seen")}catch(e){}try{if(/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)){document.documentElement.classList.add("is-ios");var m=document.createElement("meta");m.name="viewport";m.content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover";document.head.appendChild(m)}}catch(e){}` }} />
             </head>
             <body
                 className={`${cinzel.variable} antialiased`}
