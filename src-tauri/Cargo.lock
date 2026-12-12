@@ -3743,7 +3743,9 @@ checksum = "f8dcc9c7d52a811697d2151c701e0d08956f92b0e24136cf4cf27b57a6a0d9bf"
 name = "raaheHidayat"
 version = "0.1.0"
 dependencies = [
+ "block2 0.6.1",
  "log",
+ "objc2 0.6.5",
  "rustls",
  "serde",
  "serde_json",

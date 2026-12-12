@@ -38,6 +38,9 @@ tauri-plugin-google-auth = "=0.5.1"
 # Native Sign in with Apple sheet (iOS only, see lib.rs).
 [target.'cfg(target_os = "ios")'.dependencies]
 tauri-plugin-sign-in-with-apple = "=1.0.2"
+# Qibla compass: grant WebKit motion/orientation permission (see lib.rs). Already in the tree via wry.
+objc2 = "0.6"
+block2 = "0.6"
 
 # Smaller release binary (Tauri's recommended size settings)
 [profile.release]

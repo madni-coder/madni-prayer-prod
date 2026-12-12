@@ -34,7 +34,8 @@ export default function GamesPage() {
     // An open game gets its own history entry so Android/iOS back closes it instead of leaving /games.
     const open = game != null;
     useEffect(() => {
-        if (!open) return;
+        // iOS scrolls the page under the full-screen game; put the menu back at the top on close
+        if (!open) { window.scrollTo(0, 0); return; }
         if (!window.history.state?.rhGame) window.history.pushState({ ...window.history.state, rhGame: 1 }, "");
         const onPop = () => setGame(null);
         window.addEventListener("popstate", onPop);
