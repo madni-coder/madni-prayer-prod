@@ -5364,8 +5364,6 @@ dependencies = [
 [[package]]
 name = "tauri-plugin-stt"
 version = "0.2.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a0561010385e1e4524506bee530060ee41ebeb706684d358fa5b472cdacbc64e"
 dependencies = [
  "base64 0.22.1",
  "cpal",

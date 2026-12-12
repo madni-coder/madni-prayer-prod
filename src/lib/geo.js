@@ -4,17 +4,20 @@ const withTimeout = (p, ms) =>
 
 // Helper: use Tauri native geolocation (fast, FusedLocationProvider) when available,
 // otherwise fall back to browser navigator.geolocation
-async function getNativeLocation() {
+// Android reports `location` as "prompt" when only Approximate (coarse) was granted,
+// which re-opened the permission dialog on every launch. Coarse is enough for us.
+const granted = (p) => p.location === "granted" || p.coarseLocation === "granted";
+const ASKED = "geo_permission_asked";
+
+// ask=false: never show the OS dialog, just use the permission if we already have it.
+async function getNativeLocation(ask = true) {
     try {
         const { getCurrentPosition, requestPermissions, checkPermissions } = await import("@tauri-apps/plugin-geolocation");
-        // Request permissions first
         const perm = await checkPermissions();
-        if (perm.location === "denied") {
-            throw new Error("PERMISSION_DENIED");
-        }
-        if (perm.location !== "granted") {
-            const req = await requestPermissions(["location"]);
-            if (req.location !== "granted") throw new Error("PERMISSION_DENIED");
+        if (!granted(perm)) {
+            if (!ask || perm.location === "denied") throw new Error("PERMISSION_DENIED");
+            try { localStorage.setItem(ASKED, "1"); } catch { }
+            if (!granted(await requestPermissions(["location"]))) throw new Error("PERMISSION_DENIED");
         }
         // Android ignores `timeout` for getCurrentPosition (plugin docs), so an
         // offline request can hang forever; every attempt gets its own JS timeout.
@@ -54,9 +57,17 @@ function getBrowserLocation(options) {
 
 const inTauri = () => typeof window !== "undefined" && !!window.__TAURI_INTERNALS__;
 
-export async function getLocation() {
+// Use for automatic (non-tapped) lookups such as app launch: asks only the very first
+// time, afterwards silently uses an existing permission and never re-prompts.
+export const getLocationQuietly = () => {
+    let asked = false;
+    try { asked = !!localStorage.getItem(ASKED); } catch { }
+    return getLocation({ ask: !asked });
+};
+
+export async function getLocation({ ask = true } = {}) {
     // Try native Tauri plugin first (fast on Android), fallback to browser
-    const native = await getNativeLocation();
+    const native = await getNativeLocation(ask);
     if (native) return native;
     // In the app the browser API only shows WebKit's "localhost would like to use your location" popup.
     if (inTauri()) throw { code: 1 };

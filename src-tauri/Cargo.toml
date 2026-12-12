@@ -46,3 +46,8 @@ lto = true
 opt-level = "s"
 panic = "abort"
 strip = true
+
+# iOS fix for the Zikr Bolo mic freeze: same crate, only ios/Sources/SttPlugin.swift changed
+# (android/ is a verbatim copy of 0.2.2). Drop this when upstream fixes iOS threading.
+[patch.crates-io]
+tauri-plugin-stt = { path = "vendor/tauri-plugin-stt" }

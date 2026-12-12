@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { MapPin, Clock, X } from "lucide-react";
 import CardLink from "./CardLink.client";
 import { getTimings } from "../lib/prayerTimes";
-import { getLocation } from "../lib/geo";
+import { getLocation, getLocationQuietly } from "../lib/geo";
 import { placeName, searchCities } from "../lib/indiaCities";
 
 // Same localStorage keys the /prayer-times page writes.
@@ -123,7 +123,7 @@ export default function HomePrayerWidget({ onDelayedShow, onTap }) {
         let lastGps = null;
         try { lastGps = JSON.parse(localStorage.getItem(LS_GPS) || "null"); } catch { }
         if (lastGps && !near(lastGps, saved)) setLocating(true);
-        getLocation()
+        getLocationQuietly()
             .then(async ({ lat, lon }) => {
                 try { localStorage.setItem(LS_GPS, JSON.stringify({ lat, lon })); } catch { }
                 // Same place and already named → nothing to do. A "Current Location" placeholder is re-resolved.

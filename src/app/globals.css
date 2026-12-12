@@ -250,14 +250,14 @@ html[data-hide-navs="1"] [data-app-top-nav] {
     /* Reduce global body insets by half (adjust factor if needed) */
     html.is-ios,
     html.is-ios body {
-        padding-top: calc(var(--ios-safe-top) * 0.5) !important;
+        padding-top: 0 !important; /* TopNav itself covers the status bar */
         padding-bottom: calc(var(--ios-safe-bottom) * 0.5) !important;
     }
 
     /* If your app uses sticky top/bottom nav containers, reduce their
        padding too so navs sit closer to edges on iOS only. */
     html.is-ios [data-app-top-nav] {
-        padding-top: calc(var(--ios-safe-top) * 0.5) !important;
+        padding-top: var(--ios-safe-top) !important;
     }
     html.is-ios [data-app-bottom-nav] {
         padding-bottom: calc(var(--ios-safe-bottom)) !important;
