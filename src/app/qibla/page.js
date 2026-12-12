@@ -206,7 +206,9 @@ export default function Qibla() {
                     // iOS 13+ - check if we already have permission
                     if (previouslyGranted) {
                         try {
-                            const permission = await DeviceOrientationEvent.requestPermission();
+                            // Already requested on the tap that opened this page (AppInitializer).
+                            const permission = await (window.__rhCompassPerm || DeviceOrientationEvent.requestPermission());
+                            window.__rhCompassPerm = null;
                             if (permission === "granted") {
                                 setPermissionGranted(true);
                                 setNeedsPermission(false);

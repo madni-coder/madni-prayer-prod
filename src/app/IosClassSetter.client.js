@@ -10,8 +10,9 @@ export default function IosClassSetter() {
             if (isIOS) {
                 document.documentElement.classList.add("is-ios");
                 // iOS only: draw under the status bar so TopNav fills it (no brown strip above the header)
-                const vp = document.querySelector('meta[name="viewport"]');
-                if (vp && !vp.content.includes("viewport-fit")) vp.content += ", viewport-fit=cover";
+                document.querySelectorAll('meta[name="viewport"]').forEach((vp) => {
+                    if (!vp.content.includes("viewport-fit")) vp.content += ", viewport-fit=cover";
+                });
             }
             else document.documentElement.classList.remove("is-ios");
         } catch (e) {

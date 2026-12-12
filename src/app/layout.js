@@ -34,7 +34,7 @@ export default function RootLayout({ children }) {
         <html lang="en" data-theme="forest" suppressHydrationWarning>
             <head>
                 {/* Apply the light theme (all pages except admin/login, same rule as TopNav) before first paint (TopNav keeps it in sync after). */}
-                <script dangerouslySetInnerHTML={{ __html: `try{if(localStorage.getItem("rh_home_theme")==="light"&&!/^\\/(admin|login)(\\/|$)/.test(location.pathname))document.documentElement.dataset.theme="rh-light"}catch(e){}try{if(sessionStorage.getItem("rh_intro_seen")||!/^\\/(index(\\.html)?)?$/.test(location.pathname))document.documentElement.classList.add("rh-intro-seen")}catch(e){}` }} />
+                <script dangerouslySetInnerHTML={{ __html: `try{if(localStorage.getItem("rh_home_theme")==="light"&&!/^\\/(admin|login)(\\/|$)/.test(location.pathname))document.documentElement.dataset.theme="rh-light"}catch(e){}try{if(sessionStorage.getItem("rh_intro_seen")||!/^\\/(index(\\.html)?)?$/.test(location.pathname))document.documentElement.classList.add("rh-intro-seen")}catch(e){}try{if(/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)){document.documentElement.classList.add("is-ios");var m=document.createElement("meta");m.name="viewport";m.content="width=device-width, initial-scale=1, viewport-fit=cover";document.head.appendChild(m)}}catch(e){}` }} />
             </head>
             <body
                 className={`${cinzel.variable} antialiased`}

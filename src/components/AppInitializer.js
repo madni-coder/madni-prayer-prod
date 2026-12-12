@@ -24,7 +24,21 @@ export default function AppInitializer({ children }) {
             fetchNotices?.({ force: true });
         };
         window.addEventListener("online", refresh);
-        return () => window.removeEventListener("online", refresh);
+
+        // iOS forgets the compass (DeviceOrientation) permission on every app launch and
+        // only allows re-requesting it inside a tap. So re-request it on the tap that opens
+        // Qibla; the page awaits this instead of showing its "Enable GPS" button again.
+        const regrantCompass = (e) => {
+            if (!e.target.closest?.('a[href="/qibla"]')) return;
+            if (localStorage.getItem("qiblaCompassPermission") !== "granted") return;
+            const req = window.DeviceOrientationEvent?.requestPermission; // iOS only
+            if (req) window.__rhCompassPerm = req.call(window.DeviceOrientationEvent).catch(() => "prompt");
+        };
+        document.addEventListener("click", regrantCompass, true);
+        return () => {
+            window.removeEventListener("online", refresh);
+            document.removeEventListener("click", regrantCompass, true);
+        };
     }, [fetchAllMasjids, fetchNotices]);
 
     return <>{children}</>;
